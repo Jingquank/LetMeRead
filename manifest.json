@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "LetMeRead",
+  "version": "0.1.0",
+  "description": "Read past soft paywalls using content the publisher already sent you. Degrades honestly to an archive link on hard paywalls.",
+  "permissions": [
+    "declarativeNetRequest",
+    "scripting",
+    "cookies",
+    "contentSettings",
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "js": [
+        "src/config/sites.js",
+        "src/lib/classifier.js",
+        "src/lib/strategies.js",
+        "src/content/unlock.js"
+      ],
+      "css": ["src/content/unlock.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "LetMeRead",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "static_blocklist",
+        "enabled": true,
+        "path": "rules/static-rules.json"
+      }
+    ]
+  }
+}

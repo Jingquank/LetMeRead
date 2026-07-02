@@ -1,0 +1,38 @@
+/*
+ * LetMeRead — document_start CSS.
+ * Injected before paint so the overlay never flashes. Deliberately scoped to
+ * paywall / scroll-lock signatures to avoid breaking ordinary pages.
+ */
+
+/* Hide common paywall / meter / registration overlays. */
+[class*="paywall" i],
+[id*="paywall" i],
+[class*="piano-" i],
+#tp-modal, .tp-modal, .tp-backdrop, .tp-modal-open .tp-iframe-wrapper,
+[class*="regwall" i],
+[class*="reg-wall" i],
+[class*="metering" i],
+[class*="subscription-wall" i],
+[data-testid*="paywall" i] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Restore scrolling ONLY where a lock class / inline style is present. */
+html.no-scroll, body.no-scroll,
+html.noscroll, body.noscroll,
+html.scroll-lock, body.scroll-lock,
+html.overflow-hidden, body.overflow-hidden,
+body.modal-open, body.is-locked, body.locked,
+html.tp-modal-open, body.tp-modal-open,
+html[style*="overflow: hidden"], body[style*="overflow: hidden"],
+html[style*="overflow:hidden"], body[style*="overflow:hidden"],
+html[style*="position: fixed"], body[style*="position: fixed"],
+html[style*="position:fixed"], body[style*="position:fixed"] {
+  overflow: auto !important;
+  overflow-y: auto !important;
+  position: static !important;
+  height: auto !important;
+}

@@ -1,0 +1,6 @@
+.DS_Store
+.impeccable/
+*.log
+
+# Chrome-generated when an unpacked extension with DNR rules is loaded
+_metadata/

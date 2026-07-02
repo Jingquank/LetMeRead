@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>LetMeRead</title>
+</head>
+<body>
+  <header class="head">
+    <span class="wordmark">LetMeRead</span>
+    <label class="switch" title="Enable for this site">
+      <input type="checkbox" id="toggle" />
+      <span class="track" aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <div class="card">
+    <div id="domain" class="domain">—</div>
+    <div id="status" class="status muted">Checking…</div>
+    <div id="detail" class="detail"></div>
+    <div id="meta" class="meta"></div>
+  </div>
+
+  <div class="actions">
+    <button id="unlock" class="btn btn-primary">Unlock now</button>
+    <button id="reset" class="btn">Reset meter</button>
+    <button id="archive" class="btn">Open archived version</button>
+  </div>
+
+  <footer class="foot">
+    <a href="#" id="options">Settings</a>
+    <span class="hint">Uses content the site already sent you.</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

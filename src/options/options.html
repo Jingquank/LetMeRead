@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="options.css" />
+  <title>LetMeRead — Settings</title>
+</head>
+<body>
+  <main class="wrap">
+    <h1>LetMeRead</h1>
+    <p class="lede">
+      Reads past soft paywalls using content the publisher already sent your browser.
+      Genuine hard paywalls (bytes never delivered) fall back to an archive link —
+      nothing here touches credentials, accounts, or DRM.
+    </p>
+
+    <section class="panel">
+      <h2>General</h2>
+      <label class="row">
+        <input type="checkbox" id="enabled" />
+        <span>Enable LetMeRead</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="autoRun" />
+        <span>Automatically unlock on page load</span>
+      </label>
+      <div id="saved" class="saved">Saved</div>
+    </section>
+
+    <section class="panel">
+      <h2>Per-site overrides</h2>
+      <p class="sub">Sites you've turned off from the popup. Reset to fall back to the General settings.</p>
+      <ul id="persite" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Tuned sites</h2>
+      <p class="sub">Curated adapters. Every other site uses the generic engine.</p>
+      <ul id="supported" class="list grid"></ul>
+    </section>
+  </main>
+
+  <script src="../config/sites.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
